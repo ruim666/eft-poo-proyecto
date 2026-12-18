@@ -1,0 +1,36 @@
+START TRANSACTION;
+
+INSERT INTO cliente (rut, nombre, telefono) VALUES
+('90000001-1', 'Victor Hugo', '900000001'),
+('90000002-2', 'Alexis Bello', '900000002'),
+('90000003-3', 'Renato Acevedo', '900000003');
+
+INSERT INTO equipo
+(codigo, marca, modelo, diagnostico, estado, rut_cliente,
+ tipo, pantalla, bateria, gabinete, limpieza)
+VALUES
+('TEC-0101', 'HP', 'Pavilion', 'Bateria defectuosa',
+ 'INGRESADO', '90000001-1', 'Notebook',
+ 15, 'DANADO', NULL, NULL),
+
+('TEC-0102', 'Lenovo', 'ThinkCentre', 'Acumulacion de polvo',
+ 'EN_DIAGNOSTICO', '90000001-1', 'PcEscritorio',
+ NULL, NULL, 'ATX', 1),
+
+('TEC-0103', 'Dell', 'Inspiron', 'Revision general',
+ 'REPARADO', '90000001-1', 'Notebook',
+ 14, 'BUENO', NULL, NULL),
+
+('TEC-0104', 'Asus', 'VivoBook', 'Bateria con desgaste',
+ 'INGRESADO', '90000002-2', 'Notebook',
+ 15, 'REGULAR', NULL, NULL),
+
+('TEC-0105', 'HP', 'ProDesk', 'Revision de hardware',
+ 'RETIRADO', '90000002-2', 'PcEscritorio',
+ NULL, NULL, 'MICRO_ATX', 0),
+
+('TEC-0106', 'Acer', 'Aspire', 'Bateria defectuosa',
+ 'EN_DIAGNOSTICO', '90000003-3', 'Notebook',
+ 16, 'DANADO', NULL, NULL);
+
+COMMIT;
